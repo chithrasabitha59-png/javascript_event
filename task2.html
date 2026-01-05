@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Interactive Form</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #eef2f3;
+    }
+
+    .form-box {
+      width: 350px;
+      padding: 20px;
+      background: white;
+      margin: 50px auto;
+      border-radius: 10px;
+      box-shadow: 0 0 10px gray;
+      transition: background-color 0.5s;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 8px;
+      margin-top: 10px;
+    }
+
+    #msg {
+      margin-top: 15px;
+      font-weight: bold;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="form-box" id="box">
+  <h2>Student Form</h2>
+
+  Name:
+  <input type="text" id="name">
+
+  Course:
+  <select id="course">
+    <option>Select</option>
+    <option>Java</option>
+    <option>Python</option>
+    <option>Web Design</option>
+  </select>
+
+  <button id="submitBtn">Submit</button>
+
+  <p id="msg"></p>
+</div>
+
+<script>
+  let box = document.getElementById("box");
+  let name = document.getElementById("name");
+  let course = document.getElementById("course");
+  let msg = document.getElementById("msg");
+
+  /* Page open event */
+  window.addEventListener("load", function () {
+    msg.innerHTML = "Page Loaded Successfully";
+    msg.style.color = "blue";
+  });
+
+  /* Focus event */
+  name.addEventListener("focus", function () {
+    box.style.backgroundColor = "#fff3cd";
+    msg.innerHTML = "Typing Name...";
+    msg.style.color = "orange";
+  });
+
+  /* Input event */
+  name.addEventListener("input", function () {
+    msg.innerHTML = "Name is being entered";
+    msg.style.color = "green";
+  });
+
+  /* Change event */
+  course.addEventListener("change", function () {
+    msg.innerHTML = "Course Selected: " + course.value;
+    msg.style.color = "purple";
+  });
+
+  /* Click / Submit event */
+  document.getElementById("submitBtn").addEventListener("click", function () {
+    if (name.value === "" || course.value === "Select") {
+      msg.innerHTML = "Please fill all details";
+      msg.style.color = "red";
+      box.style.backgroundColor = "#f8d7da";
+    } else {
+      msg.innerHTML = "Form Submitted Successfully ✔";
+      msg.style.color = "green";
+      box.style.backgroundColor = "#d4edda";
+    }
+  });
+</script>
+
+</body>
+</html>
