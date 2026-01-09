@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Hospital CRUD - Colorful</title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial;
+      color: white;
+
+      /* colorful animated background */
+      background: linear-gradient(
+        270deg,
+        #ff512f,
+        #dd2476,
+        #24c6dc,
+        #514a9d,
+        #11998e
+      );
+      background-size: 500% 500%;
+      animation: bgMove 15s ease infinite;
+    }
+
+    @keyframes bgMove {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .box {
+      width: 460px;
+      margin: 40px auto;
+      padding: 20px;
+      background: rgba(0,0,0,0.65);
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(255,255,255,0.3);
+    }
+
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      border-radius: 6px;
+      border: none;
+    }
+
+    input {
+      background: #f2f2f2;
+    }
+
+    button {
+      background: #ff9800;
+      color: black;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ffc107;
+    }
+
+    table {
+      width: 100%;
+      margin-top: 15px;
+      border-collapse: collapse;
+      background: white;
+      color: black;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 6px;
+      text-align: center;
+    }
+
+    th {
+      background: #333;
+      color: white;
+    }
+
+    .small {
+      width: 45%;
+      font-size: 12px;
+    }
+
+    #msg {
+      margin-top: 10px;
+      text-align: center;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2>🏥 Hospital Booking (CRUD)</h2>
+
+  <input type="text" id="pname" placeholder="Patient Name">
+  <input type="text" id="doctor" placeholder="Doctor Name">
+  <input type="date" id="date">
+
+  <button onclick="save()">Save Booking</button>
+
+  <p id="msg">Fill the form</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Patient</th>
+        <th>Doctor</th>
+        <th>Date</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="body"></tbody>
+  </table>
+</div>
+
+<script>
+  let body = document.getElementById("body");
+  let msg = document.getElementById("msg");
+  let editRow = null;
+
+  function save() {
+    let pname = document.getElementById("pname").value;
+    let doctor = document.getElementById("doctor").value;
+    let date = document.getElementById("date").value;
+
+    if (pname === "" || doctor === "" || date === "") {
+      msg.innerHTML = "All fields required";
+      msg.style.color = "red";
+      return;
+    }
+
+    if (editRow === null) {
+      let row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${pname}</td>
+        <td>${doctor}</td>
+        <td>${date}</td>
+        <td>
+          <button class="small" onclick="edit(this)">Edit</button>
+          <button class="small" onclick="del(this)">Delete</button>
+        </td>
+      `;
+      body.appendChild(row);
+
+      msg.innerHTML = "Booking Added";
+      msg.style.color = "lightgreen";
+    } else {
+      editRow.cells[0].innerHTML = pname;
+      editRow.cells[1].innerHTML = doctor;
+      editRow.cells[2].innerHTML = date;
+
+      editRow = null;
+      msg.innerHTML = "Booking Updated";
+      msg.style.color = "cyan";
+    }
+
+    document.getElementById("pname").value = "";
+    document.getElementById("doctor").value = "";
+    document.getElementById("date").value = "";
+  }
+
+  function edit(btn) {
+    editRow = btn.parentElement.parentElement;
+
+    document.getElementById("pname").value = editRow.cells[0].innerHTML;
+    document.getElementById("doctor").value = editRow.cells[1].innerHTML;
+    document.getElementById("date").value = editRow.cells[2].innerHTML;
+
+    msg.innerHTML = "Editing Booking";
+    msg.style.color = "orange";
+  }
+
+  function del(btn) {
+    body.removeChild(btn.parentElement.parentElement);
+    msg.innerHTML = "Booking Deleted";
+    msg.style.color = "red";
+  }
+</script>
+
+</body>
+</html>
